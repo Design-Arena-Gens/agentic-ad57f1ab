@@ -1,0 +1,47 @@
+:root{
+  --sky-top:#87c7ff;
+  --sky-bottom:#cfefff;
+  --sun:#fff7c2;
+  --leaf:#77b255;
+  --tree:#4f3b2b;
+  --ground:#89c07a;
+  --text:#0a0a0a;
+}
+*{box-sizing:border-box}
+html,body,#__next{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif;color:var(--text);background:linear-gradient(180deg,var(--sky-top),var(--sky-bottom));}
+
+.scene-root{position:relative;height:100vh;overflow:hidden;}
+.cinematic-bars{position:absolute;inset:0;pointer-events:none}
+.cinematic-bars::before,.cinematic-bars::after{content:"";position:absolute;left:0;right:0;height:10vh;background:#000;opacity:.25;backdrop-filter:blur(1px)}
+.cinematic-bars::before{top:0}
+.cinematic-bars::after{bottom:0}
+
+.sun{position:absolute;left:50%;transform:translateX(-50%);top:10vh;width:40vmin;height:40vmin;border-radius:50%;background:radial-gradient(circle at 50% 50%, var(--sun) 0%, rgba(255,247,194,.9) 30%, rgba(255,247,194,.2) 55%, rgba(255,247,194,0) 70%);filter:blur(1px);animation:glow 6s ease-in-out infinite alternate}
+@keyframes glow{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.05)}}
+
+.ground{position:absolute;bottom:-5vh;left:-10vw;right:-10vw;height:35vh;background:radial-gradient(ellipse at 50% 0%, var(--ground) 0%, #5ca15c 60%, #4a8e4a 100%);border-radius:50%;filter:blur(0.5px)}
+
+.tree{position:absolute;bottom:18vh;transform-origin:bottom center;animation:sway 5.5s ease-in-out infinite}
+.tree .trunk{width:1.2rem;height:22vh;background:linear-gradient(#5d4433,#3f2f23);border-radius:0.6rem 0.6rem 0 0;margin:0 auto}
+.tree .leaves{width:0;height:0;border-left:7rem solid transparent;border-right:7rem solid transparent;border-bottom:12rem solid var(--leaf);filter:drop-shadow(0 12px 14px rgba(0,0,0,.15));margin:-1rem auto 0;clip-path:polygon(50% 0, 100% 65%, 75% 70%, 100% 100%, 0 100%, 25% 70%, 0 65%)}
+@keyframes sway{0%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}100%{transform:rotate(-1.5deg)}}
+
+.bird{position:absolute;top:20vh;width:36px;height:24px;animation:fly 18s linear infinite;opacity:.9;filter:drop-shadow(0 2px 2px rgba(0,0,0,.15))}
+.bird:before,.bird:after{content:"";position:absolute;top:12px;width:18px;height:8px;border-radius:8px;background:#333}
+.bird:before{left:0;transform-origin:right center;animation:flap 0.9s ease-in-out infinite}
+.bird:after{right:0;transform-origin:left center;animation:flap 0.9s ease-in-out infinite reverse}
+@keyframes flap{0%{transform:rotate(18deg)}50%{transform:rotate(-28deg)}100%{transform:rotate(18deg)}}
+@keyframes fly{0%{transform:translateX(-10vw) translateY(0)}50%{transform:translateX(55vw) translateY(-6vh)}100%{transform:translateX(120vw) translateY(0)}}
+
+.haze{position:absolute;inset:-10vh -10vw;pointer-events:none;background:radial-gradient(ellipse at 60% 20%, rgba(255,255,255,.35), rgba(255,255,255,0) 45%), radial-gradient(ellipse at 40% 30%, rgba(255,255,255,.2), rgba(255,255,255,0) 55%)}
+
+.dialogue{position:absolute;bottom:16vh;left:50%;transform:translateX(-50%);width:min(92vw,800px);padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.55);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.12);font-size:1.15rem;line-height:1.5}
+.dialogue strong{font-weight:700}
+
+.controls{position:absolute;right:16px;bottom:16px;display:flex;gap:8px}
+.controls button{appearance:none;border:0;background:rgba(0,0,0,.65);color:white;padding:10px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+.controls button:hover{background:rgba(0,0,0,.78)}
+
+.camera{position:absolute;inset:0;animation:panUp 22s ease-in-out forwards}
+@keyframes panUp{0%{transform:translateY(0)}35%{transform:translateY(-6vh)}65%{transform:translateY(-12vh)}100%{transform:translateY(-18vh)}}
